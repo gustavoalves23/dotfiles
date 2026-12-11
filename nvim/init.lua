@@ -1,3 +1,7 @@
+if vim.loader then
+  vim.loader.enable()
+end
+
 -- Initialize lazy.nvim and load the plugins
 require 'bootstrap'
 

@@ -13,9 +13,13 @@ end
 vim.filetype.add {
   filename = {
     ['Jenkinsfile'] = 'groovy',
+    ['hosts'] = 'conf',
   },
   extension = {
     vcl = 'vcl',
+  },
+  pattern = {
+    ['.*/hosts%.%w+'] = { 'conf', { priority = -math.huge } },
   },
 }
 

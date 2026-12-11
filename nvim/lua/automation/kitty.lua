@@ -1,14 +1,14 @@
 local function get_config()
-  local str = vim.fn.system 'kitty @ ls'
-  return vim.json.decode(str)
+  local res = vim.system({ 'kitty', '@', 'ls' }, { text = true }):wait(1000)
+  return vim.json.decode(res.stdout or '[]')
 end
 local function add_padding()
-  vim.fn.system 'kitten @ set-spacing padding=0'
-  vim.fn.system 'kitten @ set-background-opacity 1'
+  vim.system { 'kitten', '@', 'set-spacing', 'padding=0' }
+  vim.system { 'kitten', '@', 'set-background-opacity', '1' }
 end
 
 local function reset_config()
-  vim.fn.system 'kitten @ set-spacing padding=16'
+  vim.system({ 'kitten', '@', 'set-spacing', 'padding=16' }):wait(500)
   local config = get_config()
   local my_id = tonumber(vim.env.KITTY_WINDOW_ID)
 
@@ -35,7 +35,7 @@ local function reset_config()
   end
 
   if windows_running_vim <= 1 then
-    vim.fn.system 'kitten @ set-background-opacity 0.9'
+    vim.system({ 'kitten', '@', 'set-background-opacity', '0.9' }):wait(500)
   end
 end
 

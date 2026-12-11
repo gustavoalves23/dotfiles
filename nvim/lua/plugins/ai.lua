@@ -3,7 +3,8 @@ local utils = require 'utils'
 return {
   {
     'zbirenbaum/copilot.lua',
-    event = 'VeryLazy',
+    event = 'InsertEnter',
+    cmd = 'Copilot',
     opts = {
       suggestion = { enabled = true, auto_trigger = true },
       panel = {
@@ -12,7 +13,7 @@ return {
       filetypes = {
         rust = false,
       },
-      copilot_node_command = utils.is_workstation and 'node_no_ssl' or 'node',
+      copilot_node_command = (utils.is_workstation and vim.fn.executable 'node_no_ssl' == 1) and 'node_no_ssl' or 'node',
     },
     config = function(_, opts)
       local copilot = require 'copilot'

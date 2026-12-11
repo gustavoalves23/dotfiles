@@ -6,15 +6,15 @@ return {
   {
     'smart-splits-nvim/smart-splits.nvim',
     version = '^3.0.0',
-    lazy = false,
+    event = 'VeryLazy',
     cond = _in_tmux or _in_kitty,
     opts = {
       mux = { backend = _in_kitty and 'smart-splits-backend-kitty' or 'smart-splits-backend-tmux' },
       move = { at_edge = 'stop' },
     },
     dependencies = {
-      { 'smart-splits-nvim/backend-tmux', main = 'smart-splits-backend-tmux' },
-      { 'smart-splits-nvim/backend-kitty', main = 'smart-splits-backend-kitty' },
+      { 'smart-splits-nvim/backend-tmux', main = 'smart-splits-backend-tmux', cond = _in_tmux },
+      { 'smart-splits-nvim/backend-kitty', main = 'smart-splits-backend-kitty', cond = _in_kitty },
     },
     config = function(_, opts)
       require('smart-splits').setup(opts)

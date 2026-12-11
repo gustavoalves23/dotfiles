@@ -1,7 +1,7 @@
 -- Highlight colors in code
 return {
   'NvChad/nvim-colorizer.lua',
-  event = 'VeryLazy',
+  event = { 'BufReadPost', 'BufNewFile' },
   opts = {
     user_default_options = {
       names = false,

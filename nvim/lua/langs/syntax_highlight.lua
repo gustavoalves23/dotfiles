@@ -37,8 +37,23 @@ if next(custom_parsers) ~= nil then
   })
 end
 
-require('nvim-treesitter').install(ensure_installed)
+-- Only load nvim-treesitter.install on startup if a compiled parser .so is actually missing.
+local parser_dir = vim.fn.stdpath 'data' .. '/site/parser/'
+local missing_parsers = false
+for _, parser_name in ipairs(ensure_installed) do
+  if not vim.uv.fs_stat(parser_dir .. parser_name .. '.so') then
+    missing_parsers = true
+    break
+  end
+end
 
+if missing_parsers then
+  vim.schedule(function()
+    require('nvim-treesitter').install(ensure_installed)
+  end)
+end
+
+local textobjects_loaded = false
 local ts_group = vim.api.nvim_create_augroup('TreesitterHighlight', { clear = true })
 vim.api.nvim_create_autocmd('FileType', {
   group = ts_group,
@@ -46,8 +61,12 @@ vim.api.nvim_create_autocmd('FileType', {
     local ok = pcall(vim.treesitter.start, args.buf)
     if ok then
       vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+      if not textobjects_loaded then
+        textobjects_loaded = true
+        vim.schedule(function()
+          require 'langs.treesitter_textobjects'
+        end)
+      end
     end
   end,
 })
-
-require 'langs.treesitter_textobjects'

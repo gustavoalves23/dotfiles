@@ -2,7 +2,7 @@
 return {
   'akinsho/bufferline.nvim',
   dependencies = 'nvim-tree/nvim-web-devicons',
-  event = 'VeryLazy',
+  event = { 'BufReadPost', 'BufNewFile' },
   opts = {
     options = {
       show_buffer_close_icons = false,

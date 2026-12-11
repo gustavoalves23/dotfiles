@@ -1,10 +1,9 @@
 config-version = 2
 start-at-login = true
 after-login-command = []
-
-# after-startup-command = [
-#     'exec-and-forget /bin/bash -c "sleep 2 && /opt/homebrew/bin/betterdisplaycli set --originalName=LC34G55T --connectionMode=bpc:8+range:full+encoding:rgb --protectSDRColorMode=on"',
-# ]
+after-startup-command = [
+    'exec-and-forget /Users/gmiyazaki/.local/bin/aerospace-kvm-watcher --sync-config',
+]
 
 enable-normalization-flatten-containers = false
 enable-normalization-opposite-orientation-for-nested-containers = true
@@ -86,11 +85,14 @@ ctrl-alt-cmd-shift-0 = 'move-node-to-workspace 10'
 ctrl-alt-cmd-shift-backspace = 'close-all-windows-but-current'
 
 # reload config
-ctrl-alt-cmd-shift-c = 'reload-config'
+ctrl-alt-cmd-shift-c = [
+    'exec-and-forget /Users/gmiyazaki/.local/bin/aerospace-kvm-watcher --sync-config',
+    'reload-config',
+]
 
 # mute / screenshot
 ctrl-alt-cmd-m = 'exec-and-forget osascript -e "set volume output muted not (output muted of (get volume settings))"'
-alt-shift-s = 'exec-and-forget ~/Applications/Flameshot.app/Contents/MacOS/flameshot gui --clipboard --path ~/Pictures/Screenshots'
+# alt-shift-s = 'exec-and-forget ~/Applications/Flameshot.app/Contents/MacOS/flameshot gui --clipboard --path ~/Pictures/Screenshots'
 
 ctrl-alt-cmd-r = 'mode resize'
 
@@ -111,4 +113,18 @@ run = 'layout floating'
 [[on-window-detected]]
 if.app-id = 'org.flameshot.Flameshot'
 run = 'layout floating'
+
+# Pin workspace 10 to Built-in display and 1-9 to external monitor (when present),
+# falling back to 'main' when only one display is active.
+[workspace-to-monitor-force-assignment]
+1 = ['^(?!.*built-in).*$', 'main']
+2 = ['^(?!.*built-in).*$', 'main']
+3 = ['^(?!.*built-in).*$', 'main']
+4 = ['^(?!.*built-in).*$', 'main']
+5 = ['^(?!.*built-in).*$', 'main']
+6 = ['^(?!.*built-in).*$', 'main']
+7 = ['^(?!.*built-in).*$', 'main']
+8 = ['^(?!.*built-in).*$', 'main']
+9 = ['^(?!.*built-in).*$', 'main']
+10 = ['built-in', 'main']
 

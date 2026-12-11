@@ -1,5 +1,5 @@
 local on_attach = function(_, bufnr)
-  local telescope_builtin = require 'telescope.builtin'
+  local telescope_builtin = require('utils.lazy-require').require_on_exported_call 'telescope.builtin'
   local nmap = function(keys, func, desc)
     if desc then
       desc = 'LSP: ' .. desc

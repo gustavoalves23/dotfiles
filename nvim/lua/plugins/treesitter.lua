@@ -1,10 +1,9 @@
 return {
   'nvim-treesitter/nvim-treesitter',
   branch = 'main',
-  -- The `main` branch does not support lazy-loading.
-  lazy = false,
+  cmd = { 'TSInstall', 'TSUpdate', 'TSUninstall', 'TSLog' },
   dependencies = {
-    { 'nvim-treesitter/nvim-treesitter-textobjects', branch = 'main' },
+    { 'nvim-treesitter/nvim-treesitter-textobjects', branch = 'main', lazy = true },
   },
   build = ':TSUpdate',
 }

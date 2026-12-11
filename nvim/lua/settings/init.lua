@@ -26,11 +26,20 @@ vim.opt.inccommand = 'split'
 vim.o.completeopt = 'menuone,noselect'
 
 --disable optional providers
+vim.g.loaded_node_provider = 0
 vim.g.loaded_python3_provider = 0
 vim.g.loaded_ruby_provider = 0
 vim.g.loaded_perl_provider = 0
 
 --sync clipboard with system clipboard
+if vim.fn.has 'mac' == 1 then
+  vim.g.clipboard = {
+    name = 'macOS-clipboard',
+    copy = { ['+'] = 'pbcopy', ['*'] = 'pbcopy' },
+    paste = { ['+'] = 'pbpaste', ['*'] = 'pbpaste' },
+    cache_enabled = 0,
+  }
+end
 vim.schedule(function()
   vim.opt.clipboard = 'unnamedplus'
 end)
@@ -67,7 +76,7 @@ vim.keymap.set('n', '<leader>e', function()
 end, { desc = 'Open floating diagnostic message' })
 
 -- Telescope keybindings
-local telescope_builtin = require 'telescope.builtin'
+local telescope_builtin = require('utils.lazy-require').require_on_exported_call 'telescope.builtin'
 
 vim.keymap.set('n', '<leader>?', telescope_builtin.oldfiles, { desc = '[?] Find recently opened files' })
 vim.keymap.set('n', '<leader><space>', telescope_builtin.buffers, { desc = '[ ] Find existing buffers' })

@@ -2,6 +2,7 @@
 [window]
 opacity = 0.90
 option_as_alt = "OnlyLeft"
+blur = true
 
 [window.padding]
 x = 16

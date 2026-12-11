@@ -12,8 +12,6 @@ return {
     end
   end,
   init = function()
-    if vim.fn.executable 'npx' then
-      vim.g.mkdp_filetypes = { 'markdown' }
-    end
+    vim.g.mkdp_filetypes = { 'markdown' }
   end,
 }

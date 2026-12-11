@@ -32,7 +32,7 @@ end
 
 -- Debounce
 local function debounce(ms, fn)
-  local timer = vim.loop.new_timer()
+  local timer = vim.uv.new_timer()
   return function(...)
     local argv = { ... }
     timer:start(ms, 0, function()
@@ -105,7 +105,7 @@ local function get_formatters_by_ft(langs)
   return formatters_by_ft, filetypes_global
 end
 
-local pc_device_kind = vim.fn.getenv 'PC_DEVICE_KIND' or 'personal_computer'
+local pc_device_kind = vim.env.PC_DEVICE_KIND or 'personal_computer'
 
 local is_workstation = pc_device_kind == 'workstation'
 local is_personal_computer = pc_device_kind == 'personal_computer'

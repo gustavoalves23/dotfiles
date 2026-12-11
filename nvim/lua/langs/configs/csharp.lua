@@ -10,7 +10,7 @@ return {
       filetypes = { 'cs' },
       setup = function()
         vim.lsp.config('roslyn', {
-          capabilities = require('blink.cmp').get_lsp_capabilities(),
+          capabilities = package.loaded['blink.cmp'] and require('blink.cmp').get_lsp_capabilities() or nil,
           on_attach = function(client, bufnr)
             require('langs.utils').on_attach(client, bufnr)
           end,
