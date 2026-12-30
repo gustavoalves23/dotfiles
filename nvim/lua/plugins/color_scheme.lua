@@ -11,6 +11,10 @@ return {
         strings = false,
         variables = false,
       },
+      -- Nudge bg by 1 step from Kitty's #101010 so Kitty keeps Neovim panes opaque
+      palette_overrides = {
+        bg = '#101011',
+      },
     },
   },
   -- {

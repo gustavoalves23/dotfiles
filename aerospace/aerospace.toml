@@ -28,8 +28,8 @@ outer.bottom = 0
 
 [mode.main.binding]
 # terminal / launcher
-ctrl-alt-cmd-enter = 'exec-and-forget open -na Alacritty'
-# ctrl-alt-cmd-enter = 'exec-and-forget open -na Kitty'
+# ctrl-alt-cmd-enter = 'exec-and-forget open -na Alacritty'
+ctrl-alt-cmd-enter = 'exec-and-forget open -na Kitty'
 # ctrl-alt-cmd-d = 'exec-and-forget open -a Raycast'  # swap for Raycast: open -a Raycast
 ctrl-alt-cmd-shift-q = 'close'
 

@@ -1,5 +1,5 @@
 -- Add top bar that shows a list of open buffers
-local bg = '#101010'
+local bg = '#101011'
 local bg_sel = '#18181b'
 local fg_dim = '#71717a'
 local fg_mid = '#a1a1aa'

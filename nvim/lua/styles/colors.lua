@@ -1,6 +1,6 @@
 return {
   white = '#e4e4e7',
-  darker_black = '#101010',
+  darker_black = '#101011',
   black = '#141416',
   black2 = '#1c1c1f',
   one_bg = '#242428',
