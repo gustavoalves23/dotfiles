@@ -1,0 +1,65 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+# Minimal Monochrome Graphite + Warm Amber prompt
+add_newline = true
+
+format = """
+$directory\
+$git_branch\
+$git_status\
+$nodejs\
+$bun\
+$python\
+$rust\
+$golang\
+$cmd_duration\
+\n$character"""
+
+[character]
+success_symbol = "[❯](#ffc799)"
+error_symbol   = "[❯](#f87171)"
+vimcmd_symbol  = "[❮](#a1a1aa)"
+
+[directory]
+style = "bold #e4e4e7"
+truncation_length = 3
+truncation_symbol = "…/"
+
+[git_branch]
+symbol = " "
+style = "#a1a1aa"
+format = "[$symbol$branch]($style) "
+
+[git_status]
+style = "#ffc799"
+format = "([$all_status$ahead_behind]($style) )"
+
+[nodejs]
+symbol = " "
+style = "#71717a"
+format = "[$symbol$version]($style) "
+
+[bun]
+symbol = " "
+style = "#71717a"
+format = "[$symbol$version]($style) "
+
+[python]
+symbol = " "
+style = "#71717a"
+format = "[$symbol$version]($style) "
+
+[rust]
+symbol = " "
+style = "#71717a"
+format = "[$symbol$version]($style) "
+
+[golang]
+symbol = " "
+style = "#71717a"
+format = "[$symbol$version]($style) "
+
+[cmd_duration]
+min_time = 2000
+style = "#71717a"
+format = "[$duration]($style) "
