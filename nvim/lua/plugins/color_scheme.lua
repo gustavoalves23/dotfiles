@@ -1,22 +1,23 @@
 return {
   {
-    'folke/tokyonight.nvim',
+    'datsfilipe/vesper.nvim',
     priority = 1000,
     opts = {
-      style = 'night',
+      transparent = false,
+      italics = {
+        comments = true,
+        keywords = false,
+        functions = false,
+        strings = false,
+        variables = false,
+      },
     },
   },
   -- {
-  --   "catppuccin/nvim",
-  --   name = "catppuccin",
+  --   'folke/tokyonight.nvim',
   --   priority = 1000,
   --   opts = {
-  --     flavor = "macchiato",
-  --   }
+  --     style = 'night',
+  --   },
   -- },
-  -- {
-  --   "dracula/vim",
-  --   name = "dracula",
-  --   priority = 1000,
-  -- }
 }

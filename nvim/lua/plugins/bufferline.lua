@@ -1,4 +1,13 @@
--- Add top bar that show a list of open buffers
+-- Add top bar that shows a list of open buffers
+local bg = '#101010'
+local bg_sel = '#18181b'
+local fg_dim = '#71717a'
+local fg_mid = '#a1a1aa'
+local fg_sel = '#e4e4e7'
+local accent = '#ffc799'
+local border = '#27272a'
+local err = '#f87171'
+
 return {
   'akinsho/bufferline.nvim',
   dependencies = 'nvim-tree/nvim-web-devicons',
@@ -6,8 +15,71 @@ return {
   opts = {
     options = {
       show_buffer_close_icons = false,
+      show_close_icon = false,
       diagnostics = 'nvim_lsp',
       always_show_bufferline = false,
+      separator_style = { '', '' },
+      indicator = {
+        icon = '▎',
+        style = 'icon',
+      },
+    },
+    highlights = {
+      fill = { bg = bg },
+      background = { fg = fg_dim, bg = bg },
+      buffer_visible = { fg = fg_mid, bg = bg },
+      buffer_selected = { fg = fg_sel, bg = bg_sel, bold = true, italic = false },
+      indicator_visible = { fg = bg, bg = bg },
+      indicator_selected = { fg = accent, bg = bg_sel },
+      separator = { fg = border, bg = bg },
+      separator_visible = { fg = border, bg = bg },
+      separator_selected = { fg = border, bg = bg_sel },
+      modified = { fg = accent, bg = bg },
+      modified_visible = { fg = accent, bg = bg },
+      modified_selected = { fg = accent, bg = bg_sel },
+      duplicate = { fg = fg_dim, bg = bg, italic = false },
+      duplicate_visible = { fg = fg_mid, bg = bg, italic = false },
+      duplicate_selected = { fg = fg_sel, bg = bg_sel, italic = false },
+      close_button = { fg = fg_dim, bg = bg },
+      close_button_visible = { fg = fg_mid, bg = bg },
+      close_button_selected = { fg = fg_sel, bg = bg_sel },
+      tab = { fg = fg_dim, bg = bg },
+      tab_selected = { fg = fg_sel, bg = bg_sel, bold = true },
+      tab_separator = { fg = bg, bg = bg },
+      tab_separator_selected = { fg = bg, bg = bg_sel },
+      tab_close = { fg = fg_dim, bg = bg },
+      diagnostic = { fg = fg_dim, bg = bg },
+      diagnostic_visible = { fg = fg_mid, bg = bg },
+      diagnostic_selected = { fg = fg_sel, bg = bg_sel, bold = true, italic = false },
+      hint = { fg = fg_dim, bg = bg },
+      hint_visible = { fg = fg_mid, bg = bg },
+      hint_selected = { fg = fg_sel, bg = bg_sel, bold = true, italic = false },
+      hint_diagnostic = { fg = fg_dim, bg = bg },
+      hint_diagnostic_visible = { fg = fg_mid, bg = bg },
+      hint_diagnostic_selected = { fg = fg_mid, bg = bg_sel },
+      info = { fg = fg_dim, bg = bg },
+      info_visible = { fg = fg_mid, bg = bg },
+      info_selected = { fg = fg_sel, bg = bg_sel, bold = true, italic = false },
+      info_diagnostic = { fg = fg_mid, bg = bg },
+      info_diagnostic_visible = { fg = fg_mid, bg = bg },
+      info_diagnostic_selected = { fg = fg_sel, bg = bg_sel },
+      warning = { fg = accent, bg = bg },
+      warning_visible = { fg = accent, bg = bg },
+      warning_selected = { fg = accent, bg = bg_sel, bold = true, italic = false },
+      warning_diagnostic = { fg = accent, bg = bg },
+      warning_diagnostic_visible = { fg = accent, bg = bg },
+      warning_diagnostic_selected = { fg = accent, bg = bg_sel },
+      error = { fg = err, bg = bg },
+      error_visible = { fg = err, bg = bg },
+      error_selected = { fg = err, bg = bg_sel, bold = true, italic = false },
+      error_diagnostic = { fg = err, bg = bg },
+      error_diagnostic_visible = { fg = err, bg = bg },
+      error_diagnostic_selected = { fg = err, bg = bg_sel },
+      pick = { fg = accent, bg = bg, bold = true },
+      pick_visible = { fg = accent, bg = bg, bold = true },
+      pick_selected = { fg = accent, bg = bg_sel, bold = true },
+      offset_separator = { fg = border, bg = bg },
+      trunc_marker = { fg = fg_dim, bg = bg },
     },
   },
 }

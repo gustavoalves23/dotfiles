@@ -45,16 +45,16 @@ vim.schedule(function()
 end)
 
 --theme
-vim.cmd.colorscheme 'tokyonight'
-vim.api.nvim_set_hl(0, 'iCursor', { foreground = '#ffffff', background = '#CD0058' })
+vim.cmd.colorscheme 'vesper'
+vim.api.nvim_set_hl(0, 'iCursor', { foreground = '#101010', background = '#ffc799' })
 vim.opt.guicursor = 'i:block-iCursor'
-vim.api.nvim_set_hl(0, 'CursorLine', { background = '#233745' })
-vim.api.nvim_set_hl(0, 'DashboardHeader', { foreground = '#fc8803' })
-vim.api.nvim_set_hl(0, 'FlashCursor', { foreground = '#ffffff', background = '#000000' })
+vim.api.nvim_set_hl(0, 'CursorLine', { background = '#18181b' })
+vim.api.nvim_set_hl(0, 'DashboardHeader', { foreground = '#ffc799' })
+vim.api.nvim_set_hl(0, 'FlashCursor', { foreground = '#101010', background = '#e4e4e7' })
 
-vim.api.nvim_set_hl(0, 'NormalFloat', { background = '#222436' }) -- Popup window bg
-vim.api.nvim_set_hl(0, 'FloatBorder', { foreground = '#4ED1BA', background = '#222436' }) -- Popup window border - Related to Noice/NUI
-vim.api.nvim_set_hl(0, 'DiagnosticUnnecessary', { foreground = '#7A88A1' })
+vim.api.nvim_set_hl(0, 'NormalFloat', { background = '#161618' }) -- Popup window bg
+vim.api.nvim_set_hl(0, 'FloatBorder', { foreground = '#27272a', background = '#161618' }) -- Popup window border
+vim.api.nvim_set_hl(0, 'DiagnosticUnnecessary', { foreground = '#71717a' })
 
 vim.keymap.set({ 'n', 'v' }, '<Space>', '<Nop>', { silent = true })
 
@@ -134,12 +134,12 @@ do
     vim.api.nvim_create_user_command('Ruler', function()
       if is_enabled then
         vim.opt.cursorcolumn = false
-        vim.api.nvim_set_hl(0, 'CursorLine', { background = '#233745' })
+        vim.api.nvim_set_hl(0, 'CursorLine', { background = '#18181b' })
         vim.notify 'Ruler: disabled'
       else
         vim.opt.cursorcolumn = true
-        vim.api.nvim_set_hl(0, 'CursorLine', { background = '#303000' })
-        vim.api.nvim_set_hl(0, 'CursorColumn', { background = '#303000' })
+        vim.api.nvim_set_hl(0, 'CursorLine', { background = '#24201a' })
+        vim.api.nvim_set_hl(0, 'CursorColumn', { background = '#24201a' })
         vim.notify 'Ruler: enabled'
       end
       is_enabled = not is_enabled
