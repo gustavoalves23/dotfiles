@@ -51,6 +51,7 @@ alias grep='grep --color=auto'
 alias vi='nvim'
 alias vim='nvim'
 alias vi.='nvim .'
+alias lg='lazygit'
 
 # fzf keybindings & completion (Ctrl+R history, Ctrl+T files, Alt+C cd)
 if command -v fzf >/dev/null 2>&1; then
